@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:#fff7fb;
+color:#333;
+text-align:center;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.9)),
+url("https://images.unsplash.com/photo-1522673607200-164d1b6ce486");
+background-size:cover;
+background-position:center;
+}
+
+h1{
+font-family:"Playfair Display";
+font-size:48px;
+margin:10px;
+}
+
+.date{
+font-size:22px;
+margin-bottom:20px;
+}
+
+.countdown{
+display:flex;
+gap:20px;
+font-size:20px;
+margin-top:20px;
+}
+
+.box{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.section{
+padding:60px 20px;
+}
+
+.map iframe{
+width:90%;
+height:300px;
+border-radius:15px;
+border:none;
+}
+
+form{
+max-width:400px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+input,select,button{
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+button{
+background:#e91e63;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#c2185b;
+}
+
+footer{
+padding:30px;
+font-size:14px;
+}
+
+@media(max-width:600px){
+h1{
+font-size:34px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+<h2>Bizning to‘yimiz</h2>
+<h1>Dauitbay ❤️ Aigerim</h1>
+
+<div class="date">
+25 May 2026
+</div>
+
+<div class="countdown">
+<div class="box">
+<span id="days"></span><br>Kun
+</div>
+
+<div class="box">
+<span id="hours"></span><br>Soat
+</div>
+
+<div class="box">
+<span id="minutes"></span><br>Daqiqa
+</div>
+
+<div class="box">
+<span id="seconds"></span><br>Sekund
+</div>
+</div>
+
+</div>
+
+<section class="section">
+
+<h2>To‘y Manzili</h2>
+
+<div class="map">
+
+<iframe src="https://www.google.com/maps?q=Nukus&output=embed"></iframe>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>RSVP</h2>
+
+<form>
+
+<input type="text" placeholder="Ismingiz" required>
+
+<select>
+<option>Kelaman</option>
+<option>Kela olmayman</option>
+</select>
+
+<input type="number" placeholder="Necha kishi">
+
+<button type="submit">Yuborish</button>
+
+</form>
+
+</section>
+
+<footer>
+Dauitbay & Aigerim Wedding
+</footer>
+
+<script>
+
+var weddingDate = new Date("May 25, 2026 18:00:00").getTime();
+
+setInterval(function(){
+
+var now = new Date().getTime();
+
+var distance = weddingDate - now;
+
+var days = Math.floor(distance / (1000*60*60*24));
+var hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+var seconds = Math.floor((distance % (1000*60)) / 1000);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+},1000);
+
+</script>
+
+</body>
+</html>
